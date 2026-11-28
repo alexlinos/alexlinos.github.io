@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CSP hashes cover the inline style block and the theme script. Recompute both if either changes. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha256-TVxOJIJHNVimUx98aqL7FBssf0yrJbCZrnGjazYnlGQ='; script-src 'sha256-yrkudl29iXcWEC4STpKZBxlXl0wZ404BOUb9SQQftnY='; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Alex Linos</title>
   <meta name="description" content="Cybersecurity leader, speaker, and open-source builder. Protecting mission-critical public infrastructure with practical local AI and open-source tools.">
   <link rel="canonical" href="https://alexlinos.com/">
@@ -14,11 +17,13 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Alex Linos">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Alex Linos">
   <meta name="twitter:description" content="Cybersecurity leader, speaker, and open-source builder. Protecting mission-critical public infrastructure with practical local AI and open-source tools.">
   <meta name="twitter:image" content="https://alexlinos.com/alex-linos-og.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231338be'/%3E%3Ctext x='32' y='43' font-family='Arial, sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     :root {
       color-scheme: light dark;
@@ -662,7 +667,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .media-row, .colophon-link { transition: none; }
-      .media-row:hover { transform: none; }
+      .media-row:hover, .media-row:focus-visible { transform: none; }
     }
 
     @media (max-width: 960px) {
@@ -687,6 +692,10 @@
       .colophon-grid { grid-template-columns: 1fr; }
       .colophon-link { border-right: 0; border-bottom: 1.5px solid var(--rule-soft); padding: 22px 6px; }
       .colophon-link:last-child { border-bottom: 0; }
+      /* Phone first screen: profile links before the bio so there's something to tap */
+      .hero-text { display: flex; flex-direction: column; }
+      .hero-links { order: -1; margin-bottom: 24px; }
+      .hero-photo { width: 104px; }
     }
   </style>
   <script type="application/ld+json">
@@ -737,7 +746,7 @@
           <a href="#open-source">Open Source</a>
           <a href="#videos">Videos</a>
         </nav>
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Theme</button>
+        <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
       </div>
     </div>
   </header>
@@ -759,7 +768,7 @@
           <figure class="hero-photo">
             <picture>
               <source srcset="alex-linos-headshot.webp?v=2" type="image/webp">
-              <img src="alex-linos-og.jpg?v=2" width="1200" height="1200" alt="Alex Linos" fetchpriority="high">
+              <img src="alex-linos-headshot.jpg" width="600" height="600" alt="Alex Linos" fetchpriority="high">
             </picture>
           </figure>
         </div>
@@ -779,7 +788,7 @@
                 <span class="rating-pill">5 / 5 Attendee Rating</span>
                 <span class="quote-meta">Cyber Nutmeg 2026 · "The $0 SOC"</span>
               </div>
-              <blockquote>"Alex was amazing. Really providing the confidence to dig into some of these free tools and combining them together with most orgs paid subscriptions."</blockquote>
+              <blockquote>"Alex was amazing. Really providing the confidence to dig into some of these free tools and combining them together with most orgs’ paid subscriptions."</blockquote>
               <figcaption>Attendee, Cyber Nutmeg 2026</figcaption>
             </figure>
 
@@ -915,7 +924,7 @@
             </li>
             <li class="oss-item">
               <span class="oss-name">Honeypot</span>
-              <p class="oss-desc">A $6/month personal honeypot (Cowrie, Dionaea and a fake SSL-VPN login) reporting to HoneyDB, which feeds back into Threat Feed Me.</p>
+              <p class="oss-desc">A $6/month personal honeypot reporting to HoneyDB, which feeds back into Threat Feed Me.</p>
               <span class="oss-tag">Personal lab</span>
             </li>
           </ul>
@@ -1000,17 +1009,21 @@
       function sync() {
         var dark = root.dataset.theme === 'dark' ||
           (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        btn.textContent = dark ? 'Light' : 'Dark';
+        btn.textContent = dark ? 'Light mode' : 'Dark mode';
       }
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
       var params = new URLSearchParams(location.search);
-      if (params.get('theme') === 'dark' || params.get('theme') === 'light') {
-        root.dataset.theme = params.get('theme');
+      var chosen = params.get('theme') || saved;
+      if (chosen === 'dark' || chosen === 'light') {
+        root.dataset.theme = chosen;
       }
       sync();
       btn.addEventListener('click', function () {
         var dark = root.dataset.theme === 'dark' ||
           (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
         root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
         sync();
       });
     })();
