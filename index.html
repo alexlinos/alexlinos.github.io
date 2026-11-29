@@ -171,7 +171,6 @@
     /* Hero */
     .hero {
       padding: 46px 0 48px;
-      border-bottom: 2px solid var(--rule);
     }
     h1 {
       margin: 0 0 26px;
@@ -430,6 +429,7 @@
     .tfm-band {
       background: var(--accent-band);
       color: var(--accent-band-ink);
+      border-top: 2px solid var(--rule);
       border-bottom: 2px solid var(--rule);
       padding: 68px 0;
     }
@@ -618,6 +618,37 @@
       white-space: nowrap;
     }
 
+    /* Leadership 2x2 Grid */
+    .lead-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 2px solid var(--rule);
+    }
+    .lead-item {
+      padding: 22px 24px 22px 0;
+      border-bottom: 1.5px solid var(--rule-soft);
+    }
+    .lead-item:nth-child(even) {
+      padding: 22px 0 22px 24px;
+      border-left: 1.5px solid var(--rule-soft);
+    }
+    .lead-name {
+      display: block;
+      margin: 0 0 8px;
+      font: 700 20px/1.2 var(--display);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .lead-desc {
+      margin: 0;
+      font: 400 16px/1.55 var(--sans);
+      color: var(--ink-2);
+    }
+
     /* Footer */
     .colophon {
       padding: 48px 0 64px;
@@ -692,6 +723,8 @@
       .colophon-grid { grid-template-columns: 1fr; }
       .colophon-link { border-right: 0; border-bottom: 1.5px solid var(--rule-soft); padding: 22px 6px; }
       .colophon-link:last-child { border-bottom: 0; }
+      .lead-grid { grid-template-columns: 1fr; }
+      .lead-item, .lead-item:nth-child(even) { padding: 18px 4px; border-left: 0; }
       /* Phone first screen: profile links before the bio so there's something to tap */
       .hero-text { display: flex; flex-direction: column; }
       .hero-links { order: -1; margin-bottom: 24px; }
@@ -740,12 +773,12 @@
       </a>
       <div class="nav-cluster">
         <nav class="nav-links" aria-label="Primary">
-          <a href="#leadership">Leadership</a>
-          <a href="#speaking">Speaking</a>
-          <a href="#wins">5-Min Wins</a>
           <a href="#threat-feed-me">Threat Feed Me</a>
           <a href="#open-source">Open Source</a>
+          <a href="#wins">5-Min Wins</a>
           <a href="#videos">Videos</a>
+          <a href="#speaking">Speaking</a>
+          <a href="#leadership">Leadership</a>
         </nav>
         <button class="theme-btn" id="themeToggle" type="button">Dark mode</button>
       </div>
@@ -772,125 +805,6 @@
               <img src="alex-linos-headshot.jpg" width="600" height="600" alt="Alex Linos" fetchpriority="high">
             </picture>
           </figure>
-        </div>
-      </section>
-
-      <section class="band" id="leadership" aria-labelledby="leadership-heading">
-        <div class="band-grid">
-          <div class="band-head">
-            <h2 id="leadership-heading">Leadership</h2>
-            <p>Security programs for critical public services: governance, regulated systems and regional response.</p>
-          </div>
-          <ul class="oss-list">
-            <li class="oss-item">
-              <span class="oss-name">Governance</span>
-              <p class="oss-desc">Wrote first-generation incident response, disaster recovery, data classification and AI policies, and run security exceptions and assessment remediation against the CIS framework.</p>
-            </li>
-            <li class="oss-item">
-              <span class="oss-name">Risk reporting</span>
-              <p class="oss-desc">Brief elected leadership and department heads on security posture every month, and own the IT evidence for an annual external audit.</p>
-            </li>
-            <li class="oss-item">
-              <span class="oss-name">Regulated systems</span>
-              <p class="oss-desc">Lead security across CJIS, HIPAA and PCI DSS scope for police, fire, emergency dispatch and water systems.</p>
-            </li>
-            <li class="oss-item">
-              <span class="oss-name">Regional response</span>
-              <p class="oss-desc">Co-chair cybersecurity planning and response for 30 municipalities through ESF-17, DEMHS Region 2, and serve as Vice President of GMIS-CT.</p>
-            </li>
-            <li class="oss-item">
-              <span class="oss-name">Funding</span>
-              <p class="oss-desc">Co-wrote an awarded federal State and Local Cybersecurity Grant Program sub-grant, and secured multi-year state grant funding for managed security services.</p>
-            </li>
-            <li class="oss-item">
-              <span class="oss-name">Engineering roots</span>
-              <p class="oss-desc">Seven years building and running public-safety dispatch infrastructure before leading security, and still hands-on today.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="band" id="speaking" aria-labelledby="speaking-heading">
-        <div class="band-grid">
-          <div class="band-head">
-            <h2 id="speaking-heading">Speaking</h2>
-            <p>Practical AI and cybersecurity talks for public-sector and practitioner audiences.</p>
-            <a class="book-cta" href="https://www.linkedin.com/in/alexlinos">Book me to speak ↗</a>
-            <p class="soft-contact">Speaking, workshops, or collaborating on open-source tools? <a href="https://www.linkedin.com/in/alexlinos">Reach out on LinkedIn</a>.</p>
-          </div>
-          <div>
-            <figure class="quote-block">
-              <div class="quote-top">
-                <span class="rating-pill">5 / 5 Attendee Rating</span>
-                <span class="quote-meta">Cyber Nutmeg 2026 · "The $0 SOC"</span>
-              </div>
-              <blockquote>"Alex was amazing. Really providing the confidence to dig into some of these free tools and combining them together with most orgs’ paid subscriptions."</blockquote>
-              <figcaption>Attendee, Cyber Nutmeg 2026</figcaption>
-            </figure>
-
-            <ol class="talks-list">
-              <li class="talk-item">
-                <div class="talk-when">Oct 20, 2026<span class="talk-event">Cyber Nutmeg 2026</span></div>
-                <div>
-                  <h3 class="talk-title">The $0 SOC: AI-Assisted Threat Detection on Open Source</h3>
-                  <p class="talk-note">Enterprise-grade detection and AI-assisted triage without enterprise licensing.</p>
-                </div>
-              </li>
-              <li class="talk-item">
-                <div class="talk-when">Oct 20, 2026<span class="talk-event">Cyber Nutmeg 2026</span></div>
-                <div>
-                  <h3 class="talk-title">GMIS-CT panel: AI threats for towns, game-show format</h3>
-                  <p class="talk-note">Panel discussion on practical AI risks for municipalities.</p>
-                </div>
-              </li>
-              <li class="talk-item">
-                <div class="talk-when">May 2026<span class="talk-event">CEN Connect 2026</span></div>
-                <div>
-                  <h3 class="talk-title">AI in the Municipality: Implementation, Use, and Cautions</h3>
-                  <p class="talk-note">GMIS-CT panel in Hartford covering AI landscape, cybersecurity, policy and governance.</p>
-                </div>
-              </li>
-              <li class="talk-item">
-                <div class="talk-when">Fall 2025<span class="talk-event">Cyber Nutmeg 2025 / ISC2 CT Chapter</span></div>
-                <div>
-                  <h3 class="talk-title">Using Prompts to Turn Any AI Model Into a Cybersecurity Assistant</h3>
-                  <p class="talk-note">Solo talk on policy drafting, alert review and running private local models in LM Studio.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="wins" aria-labelledby="wins-heading">
-        <div class="band-grid">
-          <div class="band-head">
-            <h2 id="wins-heading">5-Min Wins</h2>
-            <p>Quick hardening fixes for Microsoft 365 and Entra. Short enough to run before your next meeting.</p>
-          </div>
-          <ol class="media-list">
-            <li>
-              <a class="media-row has-num" href="https://www.youtube.com/shorts/4a4WQ7kjAkM">
-                <span class="ep-num">#01</span>
-                <span class="media-title">Kill User Consent Phishing in Entra</span>
-                <span class="media-meta">Entra · built-in control ↗</span>
-              </a>
-            </li>
-            <li>
-              <a class="media-row has-num" href="https://www.youtube.com/shorts/wv__Il7iQJ4">
-                <span class="ep-num">#02</span>
-                <span class="media-title">Kill M365 Direct Send</span>
-                <span class="media-meta">M365 · built-in control ↗</span>
-              </a>
-            </li>
-            <li>
-              <a class="media-row has-num" href="https://www.youtube.com/shorts/ESpcBSsirus">
-                <span class="ep-num">#03</span>
-                <span class="media-title">Geo-Block Foreign M365 Sign-Ins</span>
-                <span class="media-meta">Entra · Conditional Access ↗</span>
-              </a>
-            </li>
-          </ol>
         </div>
       </section>
     </div>
@@ -974,6 +888,54 @@
         </div>
       </section>
 
+      <section class="band" id="kit" aria-labelledby="kit-heading">
+        <div class="band-grid">
+          <div class="band-head">
+            <h2 id="kit-heading">IR Field Kit</h2>
+            <p>Open-source incident-response playbooks, action logs and PowerShell runbooks.</p>
+          </div>
+          <div class="kit-row">
+            <div>
+              <h3>CyberDocs: First 60 Minutes BEC Playbook (PB-01)</h3>
+              <p>Free, MIT-licensed incident-response documentation paired with the 10-Min War Games series: step-by-step checklists, Notepad action log templates and PowerShell command packs.</p>
+            </div>
+            <a class="kit-status" href="https://github.com/alexlinos/cyberdocs">CyberDocs · GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="wins" aria-labelledby="wins-heading">
+        <div class="band-grid">
+          <div class="band-head">
+            <h2 id="wins-heading">5-Min Wins</h2>
+            <p>Quick hardening fixes for Microsoft 365 and Entra. Short enough to run before your next meeting.</p>
+          </div>
+          <ol class="media-list">
+            <li>
+              <a class="media-row has-num" href="https://www.youtube.com/shorts/4a4WQ7kjAkM">
+                <span class="ep-num">#01</span>
+                <span class="media-title">Kill User Consent Phishing in Entra</span>
+                <span class="media-meta">Entra · built-in control ↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="media-row has-num" href="https://www.youtube.com/shorts/wv__Il7iQJ4">
+                <span class="ep-num">#02</span>
+                <span class="media-title">Kill M365 Direct Send</span>
+                <span class="media-meta">M365 · built-in control ↗</span>
+              </a>
+            </li>
+            <li>
+              <a class="media-row has-num" href="https://www.youtube.com/shorts/ESpcBSsirus">
+                <span class="ep-num">#03</span>
+                <span class="media-title">Geo-Block Foreign M365 Sign-Ins</span>
+                <span class="media-meta">Entra · Conditional Access ↗</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       <section class="band" id="videos" aria-labelledby="videos-heading">
         <div class="band-grid">
           <div class="band-head">
@@ -1009,19 +971,82 @@
         </div>
       </section>
 
-      <section class="band" id="kit" aria-labelledby="kit-heading">
+      <section class="band" id="speaking" aria-labelledby="speaking-heading">
         <div class="band-grid">
           <div class="band-head">
-            <h2 id="kit-heading">IR Field Kit</h2>
-            <p>Open-source incident-response playbooks, action logs and PowerShell runbooks.</p>
+            <h2 id="speaking-heading">Speaking</h2>
+            <p>Practical AI and cybersecurity talks for public-sector and practitioner audiences.</p>
+            <a class="book-cta" href="https://www.linkedin.com/in/alexlinos">Book me to speak ↗</a>
+            <p class="soft-contact">Speaking, workshops, or collaborating on open-source tools? <a href="https://www.linkedin.com/in/alexlinos">Reach out on LinkedIn</a>.</p>
           </div>
-          <div class="kit-row">
-            <div>
-              <h3>CyberDocs: First 60 Minutes BEC Playbook (PB-01)</h3>
-              <p>Free, MIT-licensed incident-response documentation paired with the 10-Min War Games series: step-by-step checklists, Notepad action log templates and PowerShell command packs.</p>
-            </div>
-            <a class="kit-status" href="https://github.com/alexlinos/cyberdocs">CyberDocs · GitHub ↗</a>
+          <div>
+            <figure class="quote-block">
+              <div class="quote-top">
+                <span class="rating-pill">5 / 5 Attendee Rating</span>
+                <span class="quote-meta">Cyber Nutmeg 2026 · "The $0 SOC"</span>
+              </div>
+              <blockquote>"Alex was amazing. Really providing the confidence to dig into some of these free tools and combining them together with most orgs’ paid subscriptions."</blockquote>
+              <figcaption>Attendee, Cyber Nutmeg 2026</figcaption>
+            </figure>
+
+            <ol class="talks-list">
+              <li class="talk-item">
+                <div class="talk-when">Oct 20, 2026<span class="talk-event">Cyber Nutmeg 2026</span></div>
+                <div>
+                  <h3 class="talk-title">The $0 SOC: AI-Assisted Threat Detection on Open Source</h3>
+                  <p class="talk-note">Enterprise-grade detection and AI-assisted triage without enterprise licensing.</p>
+                </div>
+              </li>
+              <li class="talk-item">
+                <div class="talk-when">Oct 20, 2026<span class="talk-event">Cyber Nutmeg 2026</span></div>
+                <div>
+                  <h3 class="talk-title">GMIS-CT panel: AI threats for towns, game-show format</h3>
+                  <p class="talk-note">Panel discussion on practical AI risks for municipalities.</p>
+                </div>
+              </li>
+              <li class="talk-item">
+                <div class="talk-when">May 2026<span class="talk-event">CEN Connect 2026</span></div>
+                <div>
+                  <h3 class="talk-title">AI in the Municipality: Implementation, Use, and Cautions</h3>
+                  <p class="talk-note">GMIS-CT panel in Hartford covering AI landscape, cybersecurity, policy and governance.</p>
+                </div>
+              </li>
+              <li class="talk-item">
+                <div class="talk-when">Fall 2025<span class="talk-event">Cyber Nutmeg 2025 / ISC2 CT Chapter</span></div>
+                <div>
+                  <h3 class="talk-title">Using Prompts to Turn Any AI Model Into a Cybersecurity Assistant</h3>
+                  <p class="talk-note">Solo talk on policy drafting, alert review and running private local models in LM Studio.</p>
+                </div>
+              </li>
+            </ol>
           </div>
+        </div>
+      </section>
+
+      <section class="band" id="leadership" aria-labelledby="leadership-heading">
+        <div class="band-grid">
+          <div class="band-head">
+            <h2 id="leadership-heading">Leadership</h2>
+            <p>Security programs for critical public services: governance, audits, regulated scope and grant funding.</p>
+          </div>
+          <ul class="lead-grid">
+            <li class="lead-item">
+              <span class="lead-name">Governance</span>
+              <p class="lead-desc">Wrote first-generation incident response, disaster recovery, data classification and AI policies, and run security exceptions and assessment remediation against the CIS framework.</p>
+            </li>
+            <li class="lead-item">
+              <span class="lead-name">Risk reporting</span>
+              <p class="lead-desc">Brief elected leadership and department heads on security posture every month, and own the IT evidence for an annual external audit.</p>
+            </li>
+            <li class="lead-item">
+              <span class="lead-name">Regulated systems</span>
+              <p class="lead-desc">Lead security across CJIS, HIPAA and PCI DSS scope for police, fire, emergency dispatch and water systems.</p>
+            </li>
+            <li class="lead-item">
+              <span class="lead-name">Funding</span>
+              <p class="lead-desc">Co-wrote an awarded federal State and Local Cybersecurity Grant Program sub-grant, and secured multi-year state grant funding for managed security services.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
